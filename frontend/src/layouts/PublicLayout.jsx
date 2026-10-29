@@ -168,12 +168,38 @@ function FloatingContact({ site }) {
 }
 
 const SOCIALS = [
-  // LinkedIn and YouTube hidden for now (the URLs are placeholders) - uncomment to show them again.
-  // { key: 'linkedin', label: 'LinkedIn' },
-  // { key: 'youtube', label: 'YouTube' },
-  { key: 'facebook', label: 'Facebook' },
-  { key: 'instagram', label: 'Instagram' },
-  { key: 'x', label: 'X (Twitter)' },
+  // LinkedIn hidden for now (the URL is a placeholder) - uncomment to show it again.
+  // {
+  //   key: 'linkedin',
+  //   label: 'LinkedIn',
+  //   icon: <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />,
+  // },
+  {
+    key: 'youtube',
+    label: 'YouTube',
+    icon: <path fill="currentColor" d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 00.5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 002.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 002.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z" />,
+  },
+  {
+    key: 'facebook',
+    label: 'Facebook',
+    icon: <path fill="currentColor" d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z" />,
+  },
+  {
+    key: 'instagram',
+    label: 'Instagram',
+    icon: (
+      <g fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+        <circle cx="12" cy="12" r="4.25" />
+        <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none" />
+      </g>
+    ),
+  },
+  {
+    key: 'x',
+    label: 'X (Twitter)',
+    icon: <path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z" />,
+  },
 ];
 
 export function SiteFooter() {
@@ -200,7 +226,12 @@ export function SiteFooter() {
               <ul className="footer-socials" aria-label="Social media">
                 {socials.map((s) => (
                   <li key={s.key}>
-                    <ExtLink href={site.socials[s.key]}>{s.label}</ExtLink>
+                    <ExtLink href={site.socials[s.key]} className={`footer-socials__link footer-socials__link--${s.key}`}>
+                      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        {s.icon}
+                      </svg>
+                      <span className="sr-only">{s.label}</span>
+                    </ExtLink>
                   </li>
                 ))}
               </ul>

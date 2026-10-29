@@ -405,8 +405,8 @@ If your complaint is not resolved to your satisfaction, you may lodge it on SEBI
         Stats st = fromConfig.stats();
         content.put(SiteService.SITE, new SiteSettings(
                 new Stats(st.aumCr(), st.clients(), 620, st.years(), st.sipBookCr(), 1400),
-                new Socials(null, null, "https://www.linkedin.com/company/aureus-finserve-placeholder",
-                        "https://www.youtube.com/@aureusfinserve-placeholder", null),
+                new Socials(null, "https://www.instagram.com/aureusfinserve/", "https://www.linkedin.com/company/aureus-finserve-placeholder",
+                        "https://www.youtube.com/@AureusFinserve", null),
                 fromConfig.phone(), fromConfig.whatsapp(), fromConfig.email(), fromConfig.address(),
                 fromConfig.officeHours(), fromConfig.mapEmbedUrl()));
     }
