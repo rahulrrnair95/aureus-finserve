@@ -233,7 +233,7 @@ const admin = folder('4. Staff console (log in as admin or RM)', [
     req('About content - update', 'PUT', '/api/admin/cms/about', { body: json({ story: '...', mission: '...', vision: '...', values: [], milestones: [] }) }),
     req('Services', 'GET', '/api/admin/cms/services'),
     req('Service - update', 'PUT', '/api/admin/cms/services/sip', { body: json({ title: 'SIP investing', shortText: '...' }) }),
-    req('Site settings - update', 'PUT', '/api/admin/cms/site', { body: json({ phone: '+91 9020467232', whatsapp: '+91 9020467232', email: 'rahulrrnair95@gmail.com', address: '...', officeHours: 'Mon-Sat, 9:30 AM - 6:00 PM', mapEmbedUrl: null, stats: {}, socials: {} }) }),
+    req('Site settings - update', 'PUT', '/api/admin/cms/site', { body: json({ phone: '+91 9020467232', whatsapp: '+91 9020467232', email: 'rahulrrnair@aureusfinserve.com', address: '...', officeHours: 'Mon-Sat, 9:30 AM - 6:00 PM', mapEmbedUrl: null, stats: {}, socials: {} }) }),
   ]),
   folder('Users & audit (admin)', [
     req('Staff users', 'GET', '/api/admin/users'),
